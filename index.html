@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen Motors — Свап двигателей и установка МКПП в Екатеринбурге</title>
+    <style>
+        :root {
+            --bg-dark: #0D0F12;
+            --bg-card: #161A20;
+            --bg-card-hover: #1E242C;
+            --accent: #E63946;
+            --accent-hover: #C92A37;
+            --max-blue: #0077FF;
+            --max-blue-hover: #005CE6;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --border: #262C36;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(13, 15, 18, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .header-contacts {
+            text-align: right;
+        }
+
+        .phone {
+            display: block;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .phone:hover {
+            color: var(--accent);
+        }
+
+        .address-top {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 95px 0 85px;
+            background: radial-gradient(circle at top right, rgba(230, 57, 70, 0.14), transparent 55%),
+                        linear-gradient(180deg, #12161C 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.15);
+            color: #FF6B76;
+            border: 1px solid rgba(230, 57, 70, 0.4);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.15;
+            font-weight: 900;
+            max-width: 780px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 36px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-max {
+            background: var(--max-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-max:hover {
+            background: var(--max-blue-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* Brands Bar */
+        .brands {
+            padding: 28px 0;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brands-list {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-muted);
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: 1.5px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 17px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.2s;
+        }
+
+        .service-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(230, 57, 70, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Direct MAX CTA Block */
+        .cta-section {
+            padding: 80px 0;
+            background: #111419;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .cta-box h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            font-size: 17px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .contact-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .contact-meta strong {
+            color: var(--text-main);
+        }
+
+        /* Footer */
+        footer {
+            padding: 36px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 32px; }
+            .cta-box { padding: 35px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <a href="#" class="logo">Gen <span>Motors</span></a>
+            <ul class="nav-links">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#contact">Контакты и связь</a></li>
+            </ul>
+            <div class="header-contacts">
+                <a href="tel:+79514385902" class="phone">+7 951 438 59 02</a>
+                <span class="address-top">Екатеринбург, ул. Карьерная, 1Б</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">Екатеринбург • Японские авто</div>
+            <h1>Профессиональный свап двигателей и установка МКПП вместо автомата</h1>
+            <p>Полный цикл работ: подбор и установка контрактных ДВС, перевод с АКПП на механику, сращивание проводки, настройка и запуск «под ключ».</p>
+            <div class="hero-actions">
+                <a href="https://web.max.ru/285718682" target="_blank" rel="noopener noreferrer" class="btn btn-max">💬 Написать в MAX и обсудить проект</a>
+                <a href="#services" class="btn btn-outline">Посмотреть услуги</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="brands">
+        <div class="container brands-list">
+            <span>TOYOTA</span>
+            <span>NISSAN</span>
+            <span>SUBARU</span>
+            <span>HONDA</span>
+            <span>MITSUBISHI</span>
+            <span>MAZDA</span>
+        </div>
+    </div>
+
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Специализация сервиса</h2>
+                <p>Берёмся за нестандартные технические задачи и доводим каждый проект до уверенного выезда из бокса</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Свап двигателей (ДВС)</h3>
+                    <p>Установка более мощных или контрактных моторов (JZ, UZ, RB, SR, EJ, K-серия и др.). Изготовление кастомных опор, подгонка впуска, выпуска и системы охлаждения.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🕹️</div>
+                    <h3>Замена АКПП на МКПП</h3>
+                    <p>Грамотный перевод автомобиля с автомата на механику: установка педального узла, главного и рабочего цилиндров сцепления, кардана и кулисы.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔌</div>
+                    <h3>Сращивание проводки и ЭБУ</h3>
+                    <p>Аккуратная распиновка моторных кос, подключение блоков управления, корректная работа приборной панели, тахометра и обход ошибок после свапа.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Слесарный ремонт и ТО</h3>
+                    <p>Обслуживание подвески, тормозной системы, замена узлов и агрегатов, подготовка японских автомобилей к городской езде и дрифту.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Обсудить проект и узнать стоимость</h2>
+                <p>Каждый свап индивидуален — напишите напрямую в MAX, какую машину нужно доработать и какой результат вы хотите получить. Сориентируем по срокам, запчастям и цене.</p>
+                <div class="cta-buttons">
+                    <a href="https://web.max.ru/285718682" target="_blank" rel="noopener noreferrer" class="btn btn-max">💬 Перейти в MAX для общения</a>
+                    <a href="tel:+79514385902" class="btn btn-outline">📞 Позвонить: +7 951 438 59 02</a>
+                </div>
+                <div class="contact-meta">
+                    <div>📍 Адрес: <strong>г. Екатеринбург, ул. Карьерная, 1Б</strong></div>
+                    <div>📱 Телефон: <strong>+7 951 438 59 02</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Gen Motors — Свап двигателей и установка МКПП • Екатеринбург, ул. Карьерная, 1Б</p>
+        </div>
+    </footer>
+
+</body>
+</html>
